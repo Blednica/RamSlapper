@@ -1,0 +1,94 @@
+RamSlapper
+
+⚠️ EXPERIMENTAL SYSTEM DIAGNOSTICS PROJECT
+
+RamSlapper is a Python-based RAM stress testing utility designed to evaluate system stability under sustained memory pressure.
+
+The script allocates a user-defined amount of memory, writes to each allocated block to force real memory usage, and continuously modifies the allocated data to keep the memory active.
+
+⸻
+
+Overview
+
+This project was created for controlled hardware diagnostics and stability testing.
+
+RamSlapper can be used to observe how a system behaves under high memory utilization, including:
+
+* System responsiveness
+* RAM stability
+* Swap/pagefile behavior
+* Thermal behavior
+* Crash or freeze conditions
+* Resource exhaustion behavior
+
+⸻
+
+How It Works
+
+RamSlapper allocates memory in 1 MB blocks.
+
+For each block, the script writes to memory at 4 KB intervals to force actual allocation instead of relying on lazy memory reservation.
+
+After allocation is complete, the script continuously modifies the allocated memory to keep pressure on the system.
+
+⸻
+
+Example Usage
+
+python ram_slapper.py
+
+Default configuration:
+
+stress_ram(32)
+
+This attempts to allocate and stress approximately 32 GB of RAM.
+
+⸻
+
+Configuration
+
+To change the amount of memory used, modify the value passed to stress_ram():
+
+stress_ram(8)
+
+Example values:
+
+stress_ram(4)   # 4 GB
+stress_ram(8)   # 8 GB
+stress_ram(16)  # 16 GB
+stress_ram(32)  # 32 GB
+
+⸻
+
+Skills Demonstrated
+
+* Python scripting
+* Memory allocation testing
+* Hardware diagnostics
+* System stability testing
+* Troubleshooting methodology
+* Resource monitoring
+
+⸻
+
+Safety Notice
+
+This tool intentionally consumes large amounts of system memory.
+
+Running it may cause:
+
+* System slowdown
+* Application crashes
+* High swap/pagefile usage
+* System freezing
+* Forced reboot conditions
+
+Only run this tool on systems you own or have permission to test.
+
+⸻
+
+Disclaimer
+
+This project is experimental and intended for educational, diagnostic, and controlled lab use only.
+
+Use at your own risk.
